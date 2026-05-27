@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Diákönkormányzat Választás 2025</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&family=Press+Start+2P&display=swap');
+:root{
+  --bg:#c0c0c0;--bg2:#a8a8a8;--panel:#c0c0c0;
+  --bl:#fff;--bd:#808080;--bdd:#404040;
+  --text:#000;--muted:#555;
+  --accent:#000080;--accent2:#800000;
+  --tbar:#000080;--ttxt:#fff;
+  --btn:#c0c0c0;--btnhov:#d8d8d8;--inp:#fff;
+  --sbar:#000080;--stxt:#fff;
+  --shad:2px 2px 0 #000;
+  --chbg:#fff;--mq:#000080;--mqtxt:#ffff00;
+  --th:#000080;--thtxt:#fff;--talt:#d0d0d0;
+  --ok:#006600;--okbg:#ccffcc;--err:#880000;--errbg:#ffcccc;
+}
+body.dark{
+  --bg:#0d0d14;--bg2:#15151f;--panel:#18182a;
+  --bl:#3a3a5a;--bd:#06060a;--bdd:#020205;
+  --text:#c8c8e0;--muted:#6a6a88;
+  --accent:#5555ff;--accent2:#ff5555;
+  --tbar:#1a1a8a;--ttxt:#fff;
+  --btn:#1e1e30;--btnhov:#28283c;--inp:#0a0a14;
+  --sbar:#0a0a6a;--stxt:#88ff88;
+  --shad:2px 2px 0 #000;
+  --chbg:#0a0a14;--mq:#050538;--mqtxt:#00ffff;
+  --th:#1a1a8a;--thtxt:#fff;--talt:#1c1c2e;
+  --ok:#44ff44;--okbg:#003300;--err:#ff8888;--errbg:#330000;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Share Tech Mono',monospace;font-size:13px;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;background-image:repeating-linear-gradient(0deg,transparent,transparent 1px,rgba(0,0,0,.025) 1px,rgba(0,0,0,.025) 2px)}
+body.dark{background-image:repeating-linear-gradient(0deg,transparent,transparent 1px,rgba(255,255,255,.012) 1px,rgba(255,255,255,.012) 2px)}
+.R{border:2px solid;border-color:var(--bl) var(--bd) var(--bd) var(--bl)}
+.S{border:2px solid;border-color:var(--bd) var(--bl) var(--bl) var(--bd)}
+/* BANNER */
+.banner{background:var(--tbar);border-bottom:3px solid var(--bdd);padding:5px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.btitle{font-family:'Press Start 2P',monospace;font-size:9px;color:#fff;text-shadow:2px 2px 0 #000044;display:flex;align-items:center;gap:10px}
+.blogo{font-size:22px;animation:blink 1.4s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.darkbtn{background:var(--btn);border:2px solid;border-color:var(--bl) var(--bd) var(--bd) var(--bl);color:var(--text);padding:3px 10px;font-family:'Share Tech Mono',monospace;font-size:11px;cursor:pointer}
+.darkbtn:active{border-color:var(--bd) var(--bl) var(--bl) var(--bd)}
+/* MARQUEE */
+.mq{background:var(--mq);color:var(--mqtxt);padding:3px 0;overflow:hidden;font-family:'VT323',monospace;font-size:15px;letter-spacing:2px;border-bottom:2px solid var(--bdd);white-space:nowrap}
+.mqi{display:inline-block;animation:scroll 35s linear infinite}
+@keyframes scroll{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+/* LAYOUT */
+.layout{flex:1;display:flex;padding:8px;gap:0;overflow:hidden}
+.col{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0;overflow-y:auto}
+.col-l{margin-right:4px}
+.col-r{margin-left:4px}
+.vsplit{width:6px;background:var(--bg2);border-left:2px solid var(--bd);border-right:2px solid var(--bl);flex-shrink:0}
+/* WINDOW */
+.win{background:var(--panel);border:2px solid;border-color:var(--bl) var(--bd) var(--bd) var(--bl);box-shadow:var(--shad);display:flex;flex-direction:column}
+.wbar{background:var(--tbar);color:var(--ttxt);padding:3px 6px;font-family:'Press Start 2P',monospace;font-size:7px;letter-spacing:.5px;display:flex;align-items:center;justify-content:space-between;user-select:none}
+.wbtns{display:flex;gap:2px}
+.wbtn{width:13px;height:13px;background:var(--btn);border:1px solid;border-color:var(--bl) var(--bd) var(--bd) var(--bl);font-size:8px;font-weight:bold;display:flex;align-items:center;justify-content:center;cursor:default;color:var(--text)}
+.wbody{padding:10px;flex:1;overflow-y:auto}
+.sec{font-family:'Press Start 2P',monospace;font-size:7px;color:var(--accent);border-bottom:1px solid var(--bd);padding-bottom:5px;margin-bottom:8px;letter-spacing:1px}
+/* FORM */
+.field{margin-bottom:9px}
+label{display:block;font-size:11px;font-weight:bold;margin-bottom:3px}
+input[type=text]{width:100%;padding:4px 6px;font-family:'Share Tech Mono',monospace;font-size:12px;background:var(--inp);color:var(--text);border:2px solid;border-color:var(--bd) var(--bl) var(--bl) var(--bd);outline:none}
+input[type=text]:focus{outline:2px dotted var(--accent);outline-offset:1px}
+input[type=color]{width:40px;height:26px;padding:1px;cursor:pointer;border:2px solid;border-color:var(--bd) var(--bl) var(--bl) var(--bd)}
+.hint{font-size:10px;color:var(--muted);margin-top:2px}
+/* BUTTONS */
+.btn{padding:5px 10px;font-family:'Share Tech Mono',monospace;font-size:11px;background:var(--btn);color:var(--text);border:2px solid;border-color:var(--bl) var(--bd) var(--bd) var(--bl);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--btnhov)}
+.btn:active{border-color:var(--bd) var(--bl) var(--bl) var(--bd)}
+.btn:disabled{color:var(--muted);cursor:not-allowed}
+.btn.full{width:100%;text-align:center;display:block}
+.btn.del{color:var(--err)}
+.brow{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+/* MSG */
+.msg{padding:6px 8px;font-size:11px;margin:6px 0;border:2px solid;display:none}
+.msg.ok{display:block;color:var(--ok);background:var(--okbg);border-color:var(--ok)}
+.msg.err{display:block;color:var(--err);background:var(--errbg);border-color:var(--err)}
+/* PARTY TABLE */
+.ptbl{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px}
+.ptbl th{background:var(--th);color:var(--thtxt);padding:3px 6px;font-family:'Press Start 2P',monospace;font-size:6px;text-align:left}
+.ptbl td{padding:4px 6px;border-bottom:1px solid var(--bd);vertical-align:middle}
+.ptbl tr:nth-child(even) td{background:var(--talt)}
+.dot{width:12px;height:12px;border-radius:2px;display:inline-block;border:1px solid var(--bd);vertical-align:middle;margin-right:4px}
+/* EDIT BOX */
+.ebox{background:var(--btn);border:2px solid;border-color:var(--bd) var(--bl) var(--bl) var(--bd);padding:8px;margin-bottom:8px;display:none}
+.ebox.show{display:block}
+.etitle{font-family:'Press Start 2P',monospace;font-size:7px;color:var(--accent2);margin-bottom:8px}
+.erow{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
+.erow .field{flex:1;min-width:90px;margin-bottom:0}
+/* PARTY CARDS */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.pcard{border:2px solid;border-color:var(--bl) var(--bd) var(--bd) var(--bl);background:var(--btn);padding:8px 6px;cursor:pointer;text-align:center;position:relative;transition:background .1s}
+.pcard:hover{background:var(--btnhov)}
+.pcard:active{border-color:var(--bd) var(--bl) var(--bl) var(--bd)}
+.pcard.sel{border-color:var(--bd) var(--bl) var(--bl) var(--bd);background:var(--btnhov);outline:2px dotted var(--accent)}
+.pcard.sel::after{content:'✔';position:absolute;top:3px;right:4px;font-size:11px;color:var(--accent)}
+.psym{font-size:22px;display:block;margin-bottom:3px}
+.pname{font-size:9px;line-height:1.3}
+/* VOTED */
+.voted{display:none;text-align:center;padding:24px 10px}
+.voted.show{display:block}
+.voted-icon{font-size:52px;display:block;margin-bottom:12px}
+.voted-txt{font-family:'Press Start 2P',monospace;font-size:8px;color:var(--ok);line-height:2.2}
+/* OM CHIPS */
+.ombox{background:var(--inp);border:2px solid;border-color:var(--bd) var(--bl) var(--bl) var(--bd);padding:6px;margin-bottom:10px}
+.omtitle{font-family:'Press Start 2P',monospace;font-size:6px;color:var(--muted);margin-bottom:5px}
+.omlist{display:flex;flex-wrap:wrap;gap:4px}
+.chip{background:var(--btn);border:1px solid var(--bd);padding:2px 6px;cursor:pointer;font-family:'VT323',monospace;font-size:14px}
+.chip:hover{background:var(--btnhov);text-decoration:underline}
+/* TOTALS */
+.totbox{text-align:center;padding:6px;background:var(--inp);border:2px solid;border-color:var(--bd) var(--bl) var(--bl) var(--bd);margin-bottom:8px}
+.totnum{font-family:'VT323',monospace;font-size:40px;color:var(--accent2);display:block;line-height:1}
+.totlbl{font-size:10px;color:var(--muted)}
+/* BAR CHART */
+.chwrap{background:var(--chbg);border:2px solid;border-color:var(--bd) var(--bl) var(--bl) var(--bd);padding:8px;margin-bottom:8px}
+.brow2{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.brow2:last-child{margin-bottom:0}
+.blbl{width:110px;font-size:9px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btrack{flex:1;height:20px;background:var(--bg2);border:2px solid;border-color:var(--bd) var(--bl) var(--bl) var(--bd);overflow:hidden}
+.bfill{height:100%;transition:width .5s steps(18);background-image:repeating-linear-gradient(90deg,transparent,transparent 3px,rgba(0,0,0,.15) 3px,rgba(0,0,0,.15) 4px)}
+.bnum{width:46px;text-align:right;flex-shrink:0;font-family:'VT323',monospace;font-size:16px}
+/* RESULTS TABLE */
+.rtbl{width:100%;border-collapse:collapse;font-size:11px}
+.rtbl th{background:var(--th);color:var(--thtxt);padding:3px 6px;text-align:left;font-family:'Press Start 2P',monospace;font-size:6px}
+.rtbl td{padding:3px 6px;border-bottom:1px solid var(--bd)}
+.rtbl tr:nth-child(even) td{background:var(--talt)}
+.pct{font-family:'VT323',monospace;font-size:15px}
+/* STATUS BAR */
+.sbar{background:var(--sbar);color:var(--stxt);padding:3px 10px;font-size:11px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--bdd)}
+.pulse{display:inline-block;width:8px;height:8px;background:#00ff00;border-radius:50%;margin-right:5px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+.blk{animation:blink 1s step-end infinite;color:#00ff00}
+hr.sep{border:none;border-top:1px solid var(--bd);margin:8px 0}
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <div class="btitle"><span class="blogo">🏫</span>DIÁKÖNKORMÁNYZAT VÁLASZTÁS 2025/26</div>
+  <button class="darkbtn" id="darkBtn" onclick="toggleDark()">☾ SÖTÉT MÓD</button>
+</div>
+
+<div class="mq"><span class="mqi">★ SZAVAZZ FELELŐSEN! ★ A SZAVAZÁS TITKOS ★ OM AZONOSÍTÓD SZÜKSÉGES ★ MINDEN SZAVAZAT SZÁMÍT ★ DEMOKRATIKUS VÁLASZTÁS ★ DIÁKÖNKORMÁNYZAT 2025 ★ &nbsp;&nbsp; ★ SZAVAZZ FELELŐSEN! ★ A SZAVAZÁS TITKOS ★ OM AZONOSÍTÓD SZÜKSÉGES ★</span></div>
+
+<div class="layout">
+
+  <!-- BAL: PÁRTKEZELÉS -->
+  <div class="col col-l">
+    <div class="win">
+      <div class="wbar"><span>⚙ PÁRTOK KEZELÉSE</span><div class="wbtns"><div class="wbtn">_</div><div class="wbtn">□</div><div class="wbtn">✕</div></div></div>
+      <div class="wbody">
+
+        <div class="sec">[ PÁRTLISTA ]</div>
+        <table class="ptbl">
+          <thead><tr><th>JEL</th><th>NÉV</th><th>SZAV.</th><th>MŰV.</th></tr></thead>
+          <tbody id="partyTbody"></tbody>
+        </table>
+
+        <div class="ebox" id="editBox">
+          <div class="etitle" id="editTitle">[ SZERKESZTÉS ]</div>
+          <div class="erow">
+            <div class="field"><label>NÉV</label><input type="text" id="editName"></div>
+            <div class="field"><label>SZÍN</label><input type="color" id="editColor"></div>
+            <div class="field" style="flex:0"><label>JELVÉNY</label><input type="text" id="editSymbol" maxlength="2" style="width:48px"></div>
+          </div>
+          <div class="brow">
+            <button class="btn" onclick="submitEdit()">✔ MENTÉS</button>
+            <button class="btn del" onclick="cancelEdit()">✖ MÉGSE</button>
+          </div>
+        </div>
+
+        <div class="msg" id="adminMsg"></div>
+        <hr class="sep">
+        <div class="sec">[ ÚJ PÁRT ]</div>
+        <div class="erow">
+          <div class="field"><label>NÉV *</label><input type="text" id="newName" placeholder="Párt neve..."></div>
+          <div class="field"><label>SZÍN</label><input type="color" id="newColor" value="#0055aa"></div>
+          <div class="field" style="flex:0"><label>JELVÉNY</label><input type="text" id="newSymbol" maxlength="2" placeholder="★" style="width:48px"></div>
+        </div>
+        <button class="btn full" onclick="addParty()">+ HOZZÁADÁS</button>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="vsplit"></div>
+
+  <!-- JOBB: SZAVAZÁS + DIAGRAM -->
+  <div class="col col-r">
+
+    <div class="win">
+      <div class="wbar"><span>📋 SZAVAZÓLAP</span><div class="wbtns"><div class="wbtn">_</div><div class="wbtn">□</div><div class="wbtn">✕</div></div></div>
+      <div class="wbody">
+        <div id="voteForm">
+          <div class="sec">[ 1. AZONOSÍTÁS ]</div>
+          <div class="field">
+            <label>OM AZONOSÍTÓ:</label>
+            <input type="text" id="omInput" placeholder="70000000000" maxlength="11">
+            <div class="hint">» kattints egy mintára lentebb a beillesztéshez</div>
+          </div>
+          <div class="ombox">
+            <div class="omtitle">[ TESZT OM AZONOSÍTÓK ]</div>
+            <div class="omlist" id="omList"></div>
+          </div>
+          <hr class="sep">
+          <div class="sec">[ 2. PÁRT KIVÁLASZTÁSA ]</div>
+          <div class="pgrid" id="partyGrid"></div>
+          <button class="btn full" id="voteBtn" onclick="submitVote()">▶ SZAVAZAT LEADÁSA ◀</button>
+          <div class="msg" id="voteMsg"></div>
+        </div>
+        <div class="voted" id="votedScreen">
+          <span class="voted-icon">✅</span>
+          <div class="voted-txt">SZAVAZAT<br>SIKERESEN<br>RÖGZÍTVE!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="win">
+      <div class="wbar"><span>📊 ÉLŐ EREDMÉNYEK</span><div class="wbtns"><div class="wbtn">_</div><div class="wbtn">□</div><div class="wbtn">✕</div></div></div>
+      <div class="wbody">
+        <div class="totbox"><span class="totnum" id="totalVotes">0</span><span class="totlbl">leadott szavazat</span></div>
+        <div class="sec">[ DIAGRAM ]</div>
+        <div class="chwrap"><div id="barChart"></div></div>
+        <div class="sec">[ TÁBLÁZAT ]</div>
+        <table class="rtbl">
+          <thead><tr><th>PÁRT</th><th>SZAV.</th><th>%</th></tr></thead>
+          <tbody id="resTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="sbar">
+  <span><span class="pulse"></span>FRISSÍTÉS: 4 MP</span>
+  <span id="lastUpdate">--:--:--</span>
+  <span class="blk">■ AKTÍV</span>
+</div>
+
+<script>
+// OM validáció: sum(i * digit[i-1]) % 11 == digit[10], i=1..10; maradék 10 tiltott
+function validateOM(s){
+  if(!/^7\d{10}$/.test(s))return false;
+  const d=s.split('').map(Number);
+  let sum=0; for(let i=0;i<10;i++) sum+=(i+1)*d[i];
+  const c=sum%11; return c!==10&&c===d[10];
+}
+function genOMs(){
+  const out=[];let n=70700000;
+  while(out.length<10){
+    const pre='7'+String(n).padStart(9,'0');
+    const d=pre.split('').map(Number);
+    let s=0; for(let i=0;i<10;i++) s+=(i+1)*d[i];
+    const c=s%11; if(c!==10) out.push(pre+c); n++;
+  }
+  return out;
+}
+
+let parties=[],total=0,sel=null,voted=false,editId=null;
+
+// Dark mode
+if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark');document.getElementById('darkBtn').textContent='☀ VILÁGOS MÓD'}
+function toggleDark(){
+  document.body.classList.toggle('dark');
+  const d=document.body.classList.contains('dark');
+  document.getElementById('darkBtn').textContent=d?'☀ VILÁGOS MÓD':'☾ SÖTÉT MÓD';
+  localStorage.setItem('theme',d?'dark':'light');
+}
+
+async function api(url,opts={}){
+  const r=await fetch(url,{headers:{'Content-Type':'application/json'},...opts});
+  return{ok:r.ok,data:await r.json()};
+}
+
+// --- PÁRTKEZELÉS ---
+function renderTable(){
+  const tb=document.getElementById('partyTbody');
+  if(!parties.length){tb.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:10px">Nincs párt felvéve</td></tr>';return}
+  tb.innerHTML=parties.map(p=>`
+    <tr>
+      <td><span class="dot" style="background:${p.color}"></span>${p.symbol}</td>
+      <td>${p.name}</td>
+      <td style="text-align:center"><b>${p.votes}</b></td>
+      <td><div class="brow" style="margin-top:0">
+        <button class="btn" onclick="startEdit(${p.id})">✎</button>
+        <button class="btn del" onclick="delParty(${p.id})">✖</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function adminMsg(type,text){
+  const el=document.getElementById('adminMsg');
+  el.className=`msg ${type}`;el.textContent=text;
+  setTimeout(()=>el.className='msg',4000);
+}
+
+function addParty(){
+  const name=document.getElementById('newName').value.trim();
+  const color=document.getElementById('newColor').value;
+  const symbol=document.getElementById('newSymbol').value.trim()||'◆';
+  if(!name){adminMsg('err','⚠ A párt neve kötelező!');return}
+  api('/api/parties',{method:'POST',body:JSON.stringify({name,color,symbol})}).then(({ok,data})=>{
+    if(ok){document.getElementById('newName').value='';document.getElementById('newSymbol').value='';adminMsg('ok',`✔ "${data.name}" hozzáadva!`);loadAll()}
+    else adminMsg('err','✖ '+data.error);
+  });
+}
+
+function startEdit(id){
+  const p=parties.find(x=>x.id===id);if(!p)return;
+  editId=id;
+  document.getElementById('editName').value=p.name;
+  document.getElementById('editColor').value=p.color;
+  document.getElementById('editSymbol').value=p.symbol;
+  document.getElementById('editTitle').textContent=`[ SZERKESZTÉS: ${p.name} ]`;
+  document.getElementById('editBox').classList.add('show');
+}
+function cancelEdit(){editId=null;document.getElementById('editBox').classList.remove('show')}
+function submitEdit(){
+  if(!editId)return;
+  const name=document.getElementById('editName').value.trim();
+  const color=document.getElementById('editColor').value;
+  const symbol=document.getElementById('editSymbol').value.trim()||'◆';
+  if(!name){adminMsg('err','⚠ A párt neve kötelező!');return}
+  api(`/api/parties/${editId}`,{method:'PUT',body:JSON.stringify({name,color,symbol})}).then(({ok,data})=>{
+    if(ok){adminMsg('ok',`✔ "${data.name}" módosítva!`);cancelEdit();loadAll()}
+    else adminMsg('err','✖ '+data.error);
+  });
+}
+function delParty(id){
+  const p=parties.find(x=>x.id===id);
+  if(!p||!confirm(`Biztosan törlöd: "${p.name}"?`))return;
+  api(`/api/parties/${id}`,{method:'DELETE'}).then(({ok,data})=>{
+    if(ok){adminMsg('ok','✔ Párt törölve.');loadAll()}
+    else adminMsg('err','✖ '+data.error);
+  });
+}
+
+// --- SZAVAZÁS ---
+function renderCards(){
+  const g=document.getElementById('partyGrid');
+  if(!parties.length){g.innerHTML='<div style="grid-column:1/-1;color:var(--muted);font-size:11px;text-align:center;padding:10px">Adj hozzá pártokat bal oldalon!</div>';return}
+  g.innerHTML=parties.map(p=>`
+    <div class="pcard${sel===p.id?' sel':''}" id="pc${p.id}" style="border-top:3px solid ${p.color}" onclick="selectParty(${p.id})">
+      <span class="psym">${p.symbol}</span><div class="pname">${p.name}</div>
+    </div>`).join('');
+}
+function selectParty(id){
+  if(voted)return;
+  sel=id;
+  document.querySelectorAll('.pcard').forEach(c=>c.classList.remove('sel'));
+  const el=document.getElementById('pc'+id);if(el)el.classList.add('sel');
+}
+function voteMsg(type,text){
+  const el=document.getElementById('voteMsg');
+  el.className=`msg ${type}`;el.textContent=text;
+  setTimeout(()=>el.className='msg',5000);
+}
+function submitVote(){
+  const om=document.getElementById('omInput').value.trim();
+  document.getElementById('voteMsg').className='msg';
+  if(!om){voteMsg('err','⚠ Add meg az OM azonosítódat!');return}
+  if(!validateOM(om)){voteMsg('err','⚠ Érvénytelen OM azonosító!');return}
+  if(!sel){voteMsg('err','⚠ Válassz egy pártot!');return}
+  const btn=document.getElementById('voteBtn');
+  btn.disabled=true;btn.textContent='... FELDOLGOZÁS ...';
+  api('/api/vote',{method:'POST',body:JSON.stringify({omId:om,partyId:sel})}).then(({ok,data})=>{
+    if(ok&&data.success){
+      voted=true;parties=data.parties;total=data.total;
+      document.getElementById('voteForm').style.display='none';
+      document.getElementById('votedScreen').classList.add('show');
+      renderChart();
+    }else{
+      voteMsg('err','✖ '+(data.error||'Ismeretlen hiba'));
+      btn.disabled=false;btn.textContent='▶ SZAVAZAT LEADÁSA ◀';
+    }
+  }).catch(()=>{voteMsg('err','✖ Hálózati hiba!');btn.disabled=false;btn.textContent='▶ SZAVAZAT LEADÁSA ◀'});
+}
+
+// --- DIAGRAM ---
+function renderChart(){
+  document.getElementById('totalVotes').textContent=total;
+  document.getElementById('barChart').innerHTML=parties.map(p=>{
+    const pct=total>0?Math.round(p.votes/total*100):0;
+    return`<div class="brow2"><div class="blbl">${p.symbol} ${p.name}</div><div class="btrack S"><div class="bfill" style="width:${pct}%;background:${p.color}"></div></div><div class="bnum">${p.votes}</div></div>`;
+  }).join('');
+  const sorted=[...parties].sort((a,b)=>b.votes-a.votes);
+  document.getElementById('resTbody').innerHTML=sorted.map((p,i)=>{
+    const pct=total>0?(p.votes/total*100).toFixed(1):'0.0';
+    return`<tr><td>${i===0&&total>0?'👑 ':''}<span class="dot" style="background:${p.color}"></span>${p.name}</td><td><b>${p.votes}</b></td><td class="pct" style="color:${p.color}">${pct}%</td></tr>`;
+  }).join('');
+}
+
+// --- LOAD ---
+async function loadAll(){
+  try{
+    const{ok,data}=await api('/api/parties');if(!ok)return;
+    parties=data.parties;total=data.total;
+    renderTable();
+    if(!voted){if(sel&&!parties.find(p=>p.id===sel))sel=null;renderCards()}
+    renderChart();
+    document.getElementById('lastUpdate').textContent=new Date().toTimeString().slice(0,8);
+  }catch(e){console.error(e)}
+}
+
+// --- INIT ---
+document.getElementById('omList').innerHTML=genOMs().map(om=>
+  `<span class="chip" onclick="document.getElementById('omInput').value='${om}';document.getElementById('voteMsg').className='msg'">${om}</span>`
+).join('');
+loadAll();
+setInterval(loadAll,4000);
+</script>
+</body>
+</html>
